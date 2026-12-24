@@ -1,0 +1,184 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Retail Analysis */
+5
+6          /* Step 1: Import the data */
+7          /* The original reads Project 04_Retail Analysis_Dataset.xlsx with PROC IMPORT from a SAS Studio path.
+8             Here the same columns are read from inline rows so the script is self-contained. */
+9          libname Training '.';
+NOTE: Libref TRAINING was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_9bd1542cb9034df99e39d57b9d9d3895
+10
+11         data TRAINING.RetailAnalysis;
+12         infile datalines;
+13         input Order_ID Products :$8. Sales Quantity Discount Profit Shipping_Cost;
+14         datalines;
+62         ;
+63         run;
+
+NOTE: The data set TRAINING.RETAILANALYSIS has 47 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+64
+65         PROC CONTENTS DATA=TRAINING.RetailAnalysis; RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+66
+67         /* Step 2: Compute the Total Sales */
+68         data Training.RetailAnalysis;
+69         set Training.RetailAnalysis;
+70         Total_Sales = sales*quantity;
+71         run;
+
+NOTE: There were 47 observations read from the data set TRAINING.RETAILANALYSIS.
+NOTE: The data set TRAINING.RETAILANALYSIS has 47 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+72
+73         /* Running the model only for Product2 */
+74         PROC REG DATA=training.retailanalysis;
+75         MODEL Total_Sales= Quantity Profit;
+76         output out = PredictedSales p=Total_Sales_Predicted;
+77         where Products = 'Product2';
+78         run;
+79
+80         /* We find that all the variables are insignificant and the accuracy is 56.65% */
+81
+82         /* Running the model only for Product1 */
+83         PROC REG DATA=training.retailanalysis;
+NOTE: The data set WORK.PREDICTEDSALES has 8 observations and 9 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+84         MODEL Total_Sales= Quantity Profit;
+85         output out = PredictedSales p=Total_Sales_Predicted;
+86         where Products = 'Product1';
+87         run;
+88
+89         /* We find that all the variables are insignificant and the accuracy is 42.46% */
+90
+91         /* Running the model only for Product3 */
+92         PROC REG DATA=training.retailanalysis;
+NOTE: The data set WORK.PREDICTEDSALES has 8 observations and 9 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+93         MODEL Total_Sales= Quantity Profit;
+94         output out = PredictedSales p=Total_Sales_Predicted;
+95         where Products = 'Product3';
+96         run;
+97
+98         /* We find that all the variables are significant and the accuracy is 100% */
+99
+100        /* Running the model only for Product4 */
+101        PROC REG DATA=training.retailanalysis;
+NOTE: The data set WORK.PREDICTEDSALES has 8 observations and 9 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+102        MODEL Total_Sales= Quantity Profit;
+103        output out = PredictedSales p=Total_Sales_Predicted;
+104        where Products = 'Product4';
+105        run;
+106
+107        /* We find that one of the variables is significant and the other is insignificant but the accuracy is 100% */
+108
+109        /* Running the model only for Product5 */
+110        PROC REG DATA=training.retailanalysis;
+NOTE: The data set WORK.PREDICTEDSALES has 8 observations and 9 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+111        MODEL Total_Sales= Quantity Profit;
+112        output out = PredictedSales p=Total_Sales_Predicted;
+113        where Products = 'Product5';
+114        run;
+115
+116        /* We find that we cannot say if the variables are significant or not but the accuracy is 100% */
+117
+118        /* Running the model only for Product6 */
+119        PROC REG DATA=training.retailanalysis;
+NOTE: The data set WORK.PREDICTEDSALES has 3 observations and 9 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+120        MODEL Total_Sales= Quantity Profit;
+121        output out = PredictedSales p=Total_Sales_Predicted;
+122        where Products = 'Product6';
+123        run;
+124
+125        /* We find that we cannot say if the variables are significant or not but the accuracy is 100% */
+126
+127        /* Running the model only for Product7 */
+128        PROC REG DATA=training.retailanalysis;
+NOTE: The data set WORK.PREDICTEDSALES has 3 observations and 9 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+129        MODEL Total_Sales= Quantity Profit;
+130        output out = PredictedSales p=Total_Sales_Predicted;
+131        where Products = 'Product7';
+132        run;
+133
+134        /* We find that we cannot say if the variables are significant or not but the accuracy is 100% */
+135
+136        /* Running the model only for Product8 */
+137        PROC REG DATA=training.retailanalysis;
+NOTE: The data set WORK.PREDICTEDSALES has 3 observations and 9 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+138        MODEL Total_Sales= Quantity Profit;
+139        output out = PredictedSales p=Total_Sales_Predicted;
+140        where Products = 'Product8';
+141        run;
+142
+143        /* We find that we cannot say if the variables are significant or not but the accuracy is 100% */
+144
+145        /* Running the model only for Product9 */
+146        PROC REG DATA=training.retailanalysis;
+NOTE: The data set WORK.PREDICTEDSALES has 3 observations and 9 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+147        MODEL Total_Sales= Quantity Profit;
+148        output out = PredictedSales p=Total_Sales_Predicted;
+149        where Products = 'Product9';
+150        run;
+151
+152        /* We find that we cannot say if the variables are significant or not but the accuracy is 100% */
+153
+NOTE: The data set WORK.PREDICTEDSALES has 3 observations and 9 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

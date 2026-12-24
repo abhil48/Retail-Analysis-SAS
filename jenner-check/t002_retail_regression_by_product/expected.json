@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-24T16:13:13.559814Z",
+  "_captured_run_id": "r_9bd1542cb9034df99e39d57b9d9d3895",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROCEDURE REG used (Total process time):",
+    "NOTE: Libref TRAINING was successfully assigned as follows:"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
