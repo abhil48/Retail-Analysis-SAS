@@ -1,0 +1,175 @@
+                                                   The Jenner System             16:13 Thursday, December 24, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                        Data Set Name        TRAINING.RETAILANALYSIS    Observations          47
+                        Member Type          DATA                       Variables             7
+                        Engine               PARQUET                    Indexes               0
+                        Created              12/24/2026 16:13:02        Observation Length    56
+                        Last Modified        12/24/2026 16:13:02        Deleted Observations  0
+                        Protection                                      Compressed            NO
+                        Data Set Type                                   Sorted                NO
+                        Label
+                        Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                     Data Set Page Size  8192
+                                     Max Obs per Page    145
+                                     Filename            ././retailanalysis.parquet
+                                     Release Created     1.5.148
+                                     Host Created        LINUX
+                                     Inode Number        16548026
+                                     Access Permission   rw-r--r--
+                                     File Size (bytes)   6114
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                           #    Variable         Type    Len
+
+                                           5    Discount         Num       8
+                                           1    Order_ID         Num       8
+                                           2    Products         Char      8
+                                           6    Profit           Num       8
+                                           4    Quantity         Num       8
+                                           3    Sales            Num       8
+                                           7    Shipping_Cost    Num       8
+
+
+                                                   The Jenner System             16:13 Thursday, December 24, 2026     2
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                            Dependent Variable: Total_Sales                                             
+
+                                         Number of Observations Read        47
+                                         Number of Observations Used        47
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   3   4226513   1408838     38.83    <.0001
+                           Error                  43   1560079     36281                    
+                           Corrected Total        46   5786592                              
+
+                               Root MSE           190.47546    R-Square            0.7304
+                               Dependent Mean     428.39468    Adj R-Sq            0.7116
+                               Coeff Var           44.46261
+
+                                                                                                                                                                                       
+NOTE: Model is not full rank. Least-squares solutions for the parameters are not unique. Some statistics will be misleading. A reported DF of 0 or B means that the estimate is biased.
+NOTE: The following parameters have been set to 0, since the variables are a linear combination of other variables as shown.                                                           
+Shipping_Cost = 0.1 * Profit                                                                                                                                                           
+
+                                                  Parameter Estimates                        
+
+                                                     Parameter   Standard                    
+                           Variable             DF    Estimate      Error   t Value  Pr > |t|
+                           -------------  --------  ----------  ---------  --------  --------
+                           Intercept             1    46.56980   81.56610      0.57    0.5710
+                           Quantity              1   120.40568   11.16424     10.78    <.0001
+                           Discount              1  -538.99565  361.13401     -1.49    0.1429
+                           Profit                B    -0.40207    0.28166     -1.43    0.1607
+                           Shipping_Cost         0           0          .         .         .
+
+
+                                                   The Jenner System             16:13 Thursday, December 24, 2026     3
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                            Dependent Variable: Total_Sales                                             
+
+                                         Number of Observations Read        47
+                                         Number of Observations Used        47
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   3   4226513   1408838     38.83    <.0001
+                           Error                  43   1560079     36281                    
+                           Corrected Total        46   5786592                              
+
+                               Root MSE           190.47546    R-Square            0.7304
+                               Dependent Mean     428.39468    Adj R-Sq            0.7116
+                               Coeff Var           44.46261
+
+                                                  Parameter Estimates                      
+
+                                                   Parameter   Standard                    
+                             Variable         DF    Estimate      Error   t Value  Pr > |t|
+                             ---------  --------  ----------  ---------  --------  --------
+                             Intercept         1    46.56980   81.56610      0.57    0.5710
+                             Quantity          1   120.40568   11.16424     10.78    <.0001
+                             Discount          1  -538.99565  361.13401     -1.49    0.1429
+                             Profit            1    -0.40207    0.28166     -1.43    0.1607
+
+
+                                                   The Jenner System             16:13 Thursday, December 24, 2026     4
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                            Dependent Variable: Total_Sales                                             
+
+                                         Number of Observations Read        47
+                                         Number of Observations Used        47
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   2   4145695   2072847     55.58    <.0001
+                           Error                  44   1640897     37293                    
+                           Corrected Total        46   5786592                              
+
+                               Root MSE           193.11427    R-Square            0.7164
+                               Dependent Mean     428.39468    Adj R-Sq            0.7035
+                               Coeff Var           45.07859
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1   -2.84107  75.57821     -0.04    0.9702
+                              Quantity          1  117.68776  11.16731     10.54    <.0001
+                              Profit            1   -0.38003   0.28517     -1.33    0.1895
+
+
+                                                   The Jenner System             16:13 Thursday, December 24, 2026     5
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                            Dependent Variable: Total_Sales                                             
+
+                                         Number of Observations Read        47
+                                         Number of Observations Used        47
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   2   4145695   2072847     55.58    <.0001
+                           Error                  44   1640897     37293                    
+                           Corrected Total        46   5786592                              
+
+                               Root MSE           193.11427    R-Square            0.7164
+                               Dependent Mean     428.39468    Adj R-Sq            0.7035
+                               Coeff Var           45.07859
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1   -2.84107  75.57821     -0.04    0.9702
+                              Quantity          1  117.68776  11.16731     10.54    <.0001
+                              Profit            1   -0.38003   0.28517     -1.33    0.1895
+

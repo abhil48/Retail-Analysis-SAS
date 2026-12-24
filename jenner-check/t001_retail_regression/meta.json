@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_retail_regression",
+  "source_file": "Project 4-Retail Analysis.sas",
+  "source_blob_sha": "959759fced22c83e3eb4a3671a192bd642adab82",
+  "source_commit": "cc00e952b85ed02b42e826cda9af43d261222f7f",
+  "notes": "Steps 1-4: Total_Sales regression models (full, minus Shipping_Cost, minus Discount) and predicted-values output; PROC IMPORT of the xlsx replaced by 72 inline mock rows with the same columns (Shipping_Cost = 0.1*Profit)"
+}

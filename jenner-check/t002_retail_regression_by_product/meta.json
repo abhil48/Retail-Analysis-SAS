@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_retail_regression_by_product",
+  "source_file": "Project 4-Retail Analysis.sas",
+  "source_blob_sha": "959759fced22c83e3eb4a3671a192bd642adab82",
+  "source_commit": "cc00e952b85ed02b42e826cda9af43d261222f7f",
+  "notes": "Per-product PROC REG with WHERE Products=ProductN for Product1-9; same mock data step in place of PROC IMPORT"
+}
